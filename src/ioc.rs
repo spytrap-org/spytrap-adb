@@ -129,19 +129,19 @@ impl Repository {
     pub async fn download_ioc_db(&mut self) -> Result<()> {
         let branch = self.query_latest_branch().await?;
 
-        if let Some(content) = &mut self.content {
-            if content.git_commit == branch.sha {
-                info!(
-                    "We're still on most recent git commit, marking as fresh... (commit={:?})",
-                    branch.sha
-                );
-                content.update_available = false;
-                content.last_update_check = utils::now();
-                self.write_database_file()
-                    .await
-                    .context("Failed to write database file")?;
-                return Ok(());
-            }
+        if let Some(content) = &mut self.content
+            && content.git_commit == branch.sha
+        {
+            info!(
+                "We're still on most recent git commit, marking as fresh... (commit={:?})",
+                branch.sha
+            );
+            content.update_available = false;
+            content.last_update_check = utils::now();
+            self.write_database_file()
+                .await
+                .context("Failed to write database file")?;
+            return Ok(());
         }
 
         let now = utils::now();

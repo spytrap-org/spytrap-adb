@@ -767,18 +767,18 @@ fn render_help_widget(app: &App) -> Paragraph<'_> {
     let white = Style::default().fg(Color::White).bg(Color::Black);
     let mut text = Vec::new();
 
-    if let Some(scan) = &app.scan {
-        if scan.cancel.is_some() {
-            text.push(scan.spinner.render());
-            text.push(Span::raw(" scanning - "));
-        }
+    if let Some(scan) = &app.scan
+        && scan.cancel.is_some()
+    {
+        text.push(scan.spinner.render());
+        text.push(Span::raw(" scanning - "));
     }
 
-    if let Some(download) = &app.download {
-        if download.cancel.is_some() {
-            text.push(download.spinner.render());
-            text.push(Span::raw(" downloading - "));
-        }
+    if let Some(download) = &app.download
+        && download.cancel.is_some()
+    {
+        text.push(download.spinner.render());
+        text.push(Span::raw(" downloading - "));
     }
 
     if text.is_empty() {

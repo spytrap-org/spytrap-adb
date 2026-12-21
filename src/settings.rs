@@ -82,16 +82,14 @@ impl Settings {
                         });
                     }
                 }
-                "upload_apk_enable" => {
-                    if value != "1" {
-                        warn!(
+                "upload_apk_enable" if value != "1" => {
+                    warn!("Automatic upload of suspicious apps to Google Play has been disabled");
+                    sus.push(Suspicion {
+                        level: SuspicionLevel::High,
+                        description:
                             "Automatic upload of suspicious apps to Google Play has been disabled"
-                        );
-                        sus.push(Suspicion {
-                            level: SuspicionLevel::High,
-                            description: "Automatic upload of suspicious apps to Google Play has been disabled".to_string(),
-                        });
-                    }
+                                .to_string(),
+                    });
                 }
                 _ => (),
             }
